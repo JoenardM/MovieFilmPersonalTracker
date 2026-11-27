@@ -7,4 +7,17 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="MovieFilmTrackerBusinessLogic\**" />
+    <Compile Remove="MovieFilmTrackerData\**" />
+    <EmbeddedResource Remove="MovieFilmTrackerBusinessLogic\**" />
+    <EmbeddedResource Remove="MovieFilmTrackerData\**" />
+    <None Remove="MovieFilmTrackerBusinessLogic\**" />
+    <None Remove="MovieFilmTrackerData\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="MovieFilmTrackerBusinessLogic\MovieFilmTrackerBusinessLogic.csproj" />
+  </ItemGroup>
+
 </Project>

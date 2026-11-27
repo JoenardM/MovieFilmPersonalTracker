@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="MovieFilmPersonalTracker.csproj" />
+  <Project Path="MovieFilmTrackerBusinessLogic/MovieFilmTrackerBusinessLogic.csproj" />
+  <Project Path="MovieFilmTrackerData/MovieFilmTrackerData.csproj" />
 </Solution>

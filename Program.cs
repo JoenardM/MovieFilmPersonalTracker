@@ -1,6 +1,7 @@
 ﻿    using System.ComponentModel.Design;
     using System.Runtime.Serialization;
     using System.Transactions;
+    using MovieFilmTrackerBusinessLogic;
 
     namespace MovieFilmPersonalTracker
     {
@@ -8,18 +9,10 @@
         {
             static void Main(string[] args)
             {
-                var usernames = new List<string>() { "admin", "Goreng" };
-                var passwords = new List<string>() { "1234", "159357" };
-
-
-
-                var user = new List<string>();
-                var movienames = new List<string>();
-                var moviestatuses = new List<string>();
-
+                AuthenticationLogic authLogic = new AuthenticationLogic();
+                MovieLogic movieLogic = new MovieLogic();
 
                 var statusnames = new[] { "Plan to Watch", "Watching", "Completed", "Rewatch", "Paused", "Dropped" };
-
 
                 string currentuser = "";
                 string authchoice = "";
@@ -43,16 +36,11 @@
                             Console.Write("Password: ");
                             string loginpassword = Console.ReadLine();
 
-
                             currentuser = "";
 
-
-                            for (int i = 0; i < usernames.Count; i++)
+                            if (authLogic.IsLoginCorrect(loginname, loginpassword))
                             {
-                                if (usernames[i] == loginname && passwords[i] == loginpassword)
-                                {
-                                    currentuser = loginname;
-                                }
+                                currentuser = loginname;
                             }
 
                             if (currentuser == "")
@@ -72,6 +60,7 @@
                                     Console.Write("Selection:\n" +
                                         "1 - Add Movie Film\n" +
                                         "2 - Show Movie List\n" +
+                                        "3 - Edit Movie Film\n" +
                                         "X - Logout\n " +
                                         "Input: ");
 
@@ -105,9 +94,7 @@
 
                                                 if (moviestatus >= 1 && moviestatus <= 6)
                                                 {
-                                                    movienames.Add(moviename);
-                                                    moviestatuses.Add(statusnames[moviestatus - 1]);
-                                                    user.Add(currentuser);
+                                                    movieLogic.AddMovie(currentuser, moviename, statusnames[moviestatus - 1]);
 
                                                     Console.WriteLine("\nDone!");
                                                 }
@@ -121,34 +108,109 @@
 
                                         case "2":
                                             Console.WriteLine("Movie List:");
-                                            int number = 0;
+                                            var myMovies = movieLogic.GetMovies(currentuser);
 
-
-                                            for (int i = 0; i < movienames.Count; i++)
+                                            for (int i = 0; i < myMovies.Count; i++)
                                             {
-                                                if (user[i] == currentuser)
-                                                {
-                                                    number++;
-                                                    Console.WriteLine($" {number}. {movienames[i]} - {moviestatuses[i]}");
-                                                }
+                                                Console.WriteLine($" {i + 1}. {myMovies[i].Title} - {myMovies[i].Status}");
                                             }
 
-                                            if (number == 0)
+                                            if (myMovies.Count == 0)
                                             {
                                                 Console.WriteLine("none");
                                             }
                                             Console.WriteLine("---------------------");
                                             break;
 
-                                        case "X":
-                                            Console.WriteLine("\nLogged out.");
+                                        case "3":
+                                            var editList = movieLogic.GetMovies(currentuser);
+
+                                            if (editList.Count == 0)
+                                            {
+                                                Console.WriteLine("No movies to edit.");
+                                                Console.WriteLine("---------------------");
+                                                break;
+                                            }
+
+                                            Console.WriteLine("Movie List:");
+                                            for (int i = 0; i < editList.Count; i++)
+                                            {
+                                                Console.WriteLine($" {i + 1}. {editList[i].Title} - {editList[i].Status}");
+                                            }
+
+                                            Console.Write("Enter the number of the movie to edit (X to cancel): ");
+                                            string editInput = Console.ReadLine();
+
+                                            if (editInput.ToUpper() == "X")
+                                            {
+                                                Console.WriteLine("\nCancelled.");
+                                            }
+                                            else if (int.TryParse(editInput, out int editNumber) && editNumber >= 1 && editNumber <= editList.Count)
+                                            {
+                                                Console.Write("What do you want to edit?\n" +
+                                                    "1 - Title\n" +
+                                                    "2 - Status\n" +
+                                                    "X - Cancel\n" +
+                                                    "Input: ");
+                                                string editChoice = Console.ReadLine().ToUpper();
+
+                                                if (editChoice == "1")
+                                                {
+                                                    Console.Write("Enter new title: ");
+                                                    string newTitle = Console.ReadLine();
+
+                                                    if (string.IsNullOrWhiteSpace(newTitle))
+                                                    {
+                                                        Console.WriteLine("\nTitle cannot be empty. Nothing changed.");
+                                                    }
+                                                    else
+                                                    {
+                                                        movieLogic.UpdateTitle(currentuser, editNumber, newTitle);
+                                                        Console.WriteLine("\nTitle updated!");
+                                                    }
+                                                }
+                                                else if (editChoice == "2")
+                                                {
+                                                    Console.Write("Enter new status:\n" +
+                                                        "1 - Plan to Watch \n" +
+                                                        "2 - Watching \n" +
+                                                        "3 - Completed \n" +
+                                                        "4 - Rewatch \n" +
+                                                        "5 - Paused \n" +
+                                                        "6 - Dropped \n" +
+                                                        "Input: ");
+
+                                                    if (int.TryParse(Console.ReadLine(), out int newStatusNumber) && newStatusNumber >= 1 && newStatusNumber <= 6)
+                                                    {
+                                                        movieLogic.UpdateStatus(currentuser, editNumber, statusnames[newStatusNumber - 1]);
+                                                        Console.WriteLine("\nStatus updated!");
+                                                    }
+                                                    else
+                                                    {
+                                                        Console.WriteLine("\nInvalid status. Nothing changed.");
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    Console.WriteLine("\nCancelled.");
+                                                }
+                                            }
+                                            else
+                                            {
+                                                Console.WriteLine("\nInvalid movie number.");
+                                            }
                                             Console.WriteLine("---------------------");
                                             break;
 
-                                        default:
-                                            Console.WriteLine("Invalid Input");
-                                            Console.WriteLine("---------------------");
-                                            break;
+                                        case "X":
+                                                Console.WriteLine("\nLogged out.");
+                                                Console.WriteLine("---------------------");
+                                                break;
+
+                                            default:
+                                                Console.WriteLine("Invalid Input");
+                                                Console.WriteLine("---------------------");
+                                                break;
                                     }
                                 }
 
