@@ -2,4 +2,5 @@
   <Project Path="MovieFilmPersonalTracker.csproj" />
   <Project Path="MovieFilmTrackerBusinessLogic/MovieFilmTrackerBusinessLogic.csproj" />
   <Project Path="MovieFilmTrackerData/MovieFilmTrackerData.csproj" />
+  <Project Path="PersonalMovieFilmTrackerForm/PersonalMovieFilmTrackerForm.csproj" Id="18fe5d04-a21c-4149-bc7a-6bd6f3944dfc" />
 </Solution>

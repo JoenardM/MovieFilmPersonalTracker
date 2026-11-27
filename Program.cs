@@ -23,6 +23,7 @@
                     Console.WriteLine("Welcome to Movie/Film Personal Tracker");
                     Console.Write("Selection:\n" +
                         "1 - Login\n" +
+                        "2 - Register\n" +
                         "X - Exit\n " +
                         "Input: ");
 
@@ -203,19 +204,46 @@
                                             break;
 
                                         case "X":
-                                                Console.WriteLine("\nLogged out.");
-                                                Console.WriteLine("---------------------");
-                                                break;
+                                            Console.WriteLine("\nLogged out.");
+                                            Console.WriteLine("---------------------");
+                                            break;
 
-                                            default:
-                                                Console.WriteLine("Invalid Input");
-                                                Console.WriteLine("---------------------");
-                                                break;
+                                        default:
+                                            Console.WriteLine("Invalid Input");
+                                            Console.WriteLine("---------------------");
+                                            break;
                                     }
                                 }
 
                                 currentuser = "";
                             }
+                            break;
+
+                        case "2":
+                            Console.Write("New username: ");
+                            string newName = Console.ReadLine();
+                            Console.Write("New password: ");
+                            string newPass = Console.ReadLine();
+                            Console.Write("Confirm password: ");
+                            string confirmPass = Console.ReadLine();
+
+                            if (string.IsNullOrWhiteSpace(newName) || string.IsNullOrWhiteSpace(newPass))
+                            {
+                                Console.WriteLine("\nUsername and password cannot be empty.");
+                            }
+                            else if (newPass != confirmPass)
+                            {
+                                Console.WriteLine("\nPasswords do not match. Account was not created.");
+                            }
+                            else if (authLogic.Register(newName, newPass))
+                            {
+                                Console.WriteLine("\nAccount created! You can now log in.");
+                            }
+                            else
+                            {
+                                Console.WriteLine("\nUsername is already taken.");
+                            }
+                            Console.WriteLine("---------------------");
                             break;
 
                         case "X":
@@ -229,4 +257,4 @@
                 }
             }
         }
-    }
+    }   
