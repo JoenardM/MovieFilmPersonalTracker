@@ -38,55 +38,64 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(231, 150);
+            label1.Location = new Point(84, 116);
             label1.Name = "label1";
-            label1.Size = new Size(78, 20);
+            label1.Size = new Size(63, 15);
             label1.TabIndex = 0;
             label1.Text = "Username:";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(231, 194);
+            label2.Location = new Point(84, 150);
             label2.Name = "label2";
-            label2.Size = new Size(73, 20);
+            label2.Size = new Size(60, 15);
             label2.TabIndex = 1;
             label2.Text = "Password:";
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(315, 147);
+            textBox1.Location = new Point(158, 114);
+            textBox1.Margin = new Padding(3, 2, 3, 2);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(215, 27);
+            textBox1.Size = new Size(189, 23);
             textBox1.TabIndex = 2;
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(315, 194);
+            textBox2.Location = new Point(158, 150);
+            textBox2.Margin = new Padding(3, 2, 3, 2);
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(215, 27);
+            textBox2.Size = new Size(189, 23);
             textBox2.TabIndex = 3;
+            textBox2.UseSystemPasswordChar = true;
             // 
             // button1
             // 
-            button1.Location = new Point(335, 338);
+            button1.Location = new Point(176, 246);
+            button1.Margin = new Padding(3, 2, 3, 2);
             button1.Name = "button1";
-            button1.Size = new Size(106, 43);
+            button1.Size = new Size(93, 32);
             button1.TabIndex = 4;
             button1.Text = "Login";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += LoginBtn_Click;
             // 
             // Login
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(472, 338);
             Controls.Add(button1);
             Controls.Add(textBox2);
             Controls.Add(textBox1);
             Controls.Add(label2);
             Controls.Add(label1);
+            Margin = new Padding(3, 2, 3, 2);
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "Login";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Login";
             ResumeLayout(false);
             PerformLayout();

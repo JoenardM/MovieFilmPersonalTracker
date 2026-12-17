@@ -10,10 +10,13 @@
   <ItemGroup>
     <Compile Remove="MovieFilmTrackerBusinessLogic\**" />
     <Compile Remove="MovieFilmTrackerData\**" />
+	<Compile Remove="PersonalMovieFilmTrackerForm\**" />
     <EmbeddedResource Remove="MovieFilmTrackerBusinessLogic\**" />
     <EmbeddedResource Remove="MovieFilmTrackerData\**" />
+	<EmbeddedResource Remove="PersonalMovieFilmTrackerForm\**" />
     <None Remove="MovieFilmTrackerBusinessLogic\**" />
     <None Remove="MovieFilmTrackerData\**" />
+	<None Remove="PersonalMovieFilmTrackerForm\**" />
   </ItemGroup>
 
   <ItemGroup>
