@@ -56,6 +56,7 @@ namespace PersonalMovieFilmTrackerForm
             titleBoxE.Enabled = editing;
             progressBoxE.Enabled = editing;
             saveBtn.Enabled = editing;
+            deleteBtn.Enabled = editing;
         }
 
         private void main_Load(object sender, EventArgs e)
@@ -71,7 +72,7 @@ namespace PersonalMovieFilmTrackerForm
             };
 
             progressBox.Items.AddRange(statuses);
-            progressBox.SelectedIndex = 0;
+            progressBox.SelectedIndex = -1;
 
             progressBoxE.Items.AddRange(statuses);
 
@@ -104,6 +105,11 @@ namespace PersonalMovieFilmTrackerForm
             }
 
             dataGridView1.DataSource = movieList;
+
+            if (dataGridView1.Columns["MovieID"] != null)
+            {
+                dataGridView1.Columns["MovieID"].Visible = false;
+            }
 
             if (dataGridView1.Columns["Username"] != null)
             {
@@ -170,7 +176,7 @@ namespace PersonalMovieFilmTrackerForm
 
             MovieEntry selected = (MovieEntry)dataGridView1.CurrentRow.DataBoundItem;
             List<MovieEntry> allMovies = movieLogic.GetMovies(currentUser);
-            int number = allMovies.IndexOf(selected) + 1;
+            int number = allMovies.FindIndex(m => m.MovieID == selected.MovieID) + 1;
 
             if (number <= 0)
             {
@@ -202,6 +208,38 @@ namespace PersonalMovieFilmTrackerForm
                 else if (status == "Rewatch") e.CellStyle.ForeColor = Color.Purple;
                 else if (status == "Paused") e.CellStyle.ForeColor = Color.Goldenrod;
                 else if (status == "Dropped") e.CellStyle.ForeColor = Color.Red;
+            }
+        }
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a movie to delete.");
+                return;
+            }
+
+            int movieId = Convert.ToInt32(dataGridView1.CurrentRow.Cells["MovieID"].Value);
+            string title = dataGridView1.CurrentRow.Cells["Title"].Value?.ToString() ?? "this movie";
+
+            DialogResult confirm = MessageBox.Show(
+                $"Are you sure you want to delete \"{title}\"?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (confirm != DialogResult.Yes)
+            {
+                return;
+            }
+
+            if (movieLogic.DeleteMovie(movieId))
+            {
+                ApplyFilter();
+                MessageBox.Show("Movie deleted.");
+            }
+            else
+            {
+                MessageBox.Show("Could not delete the movie.");
             }
         }
     }

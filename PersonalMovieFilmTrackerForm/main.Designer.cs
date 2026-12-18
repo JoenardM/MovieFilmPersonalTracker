@@ -61,6 +61,7 @@ namespace PersonalMovieFilmTrackerForm
             titleBox = new TextBox();
             label19 = new Label();
             groupBox2 = new GroupBox();
+            deleteBtn = new Button();
             label23 = new Label();
             saveBtn = new Button();
             titleBoxE = new TextBox();
@@ -425,6 +426,7 @@ namespace PersonalMovieFilmTrackerForm
             // groupBox2
             // 
             groupBox2.BackColor = Color.White;
+            groupBox2.Controls.Add(deleteBtn);
             groupBox2.Controls.Add(label23);
             groupBox2.Controls.Add(saveBtn);
             groupBox2.Controls.Add(titleBoxE);
@@ -438,6 +440,18 @@ namespace PersonalMovieFilmTrackerForm
             groupBox2.TabIndex = 3;
             groupBox2.TabStop = false;
             groupBox2.Text = "Edit Selected Movie";
+            // 
+            // deleteBtn
+            // 
+            deleteBtn.BackColor = Color.Crimson;
+            deleteBtn.ForeColor = Color.White;
+            deleteBtn.Location = new Point(142, 177);
+            deleteBtn.Name = "deleteBtn";
+            deleteBtn.Size = new Size(106, 40);
+            deleteBtn.TabIndex = 11;
+            deleteBtn.Text = "Delete";
+            deleteBtn.UseVisualStyleBackColor = false;
+            deleteBtn.Click += btnDelete_Click;
             // 
             // label23
             // 
@@ -455,7 +469,7 @@ namespace PersonalMovieFilmTrackerForm
             saveBtn.ForeColor = Color.White;
             saveBtn.Location = new Point(13, 177);
             saveBtn.Name = "saveBtn";
-            saveBtn.Size = new Size(235, 40);
+            saveBtn.Size = new Size(123, 40);
             saveBtn.TabIndex = 9;
             saveBtn.Text = "Save Changes";
             saveBtn.UseVisualStyleBackColor = false;
@@ -665,5 +679,6 @@ namespace PersonalMovieFilmTrackerForm
         private Label label22;
         private Label label21;
         private Label label23;
+        private Button deleteBtn;
     }
 }

@@ -7,28 +7,22 @@ namespace MovieFilmTrackerBusinessLogic
 {
     public class MovieLogic
     {
-        private MovieData movieData = new MovieData();
-        private List<MovieEntry> movies;
+        private readonly MovieDBData movieData = new MovieDBData();
 
-        public MovieLogic()
-        {
-            movies = movieData.Load();
-        }
 
         public void AddMovie(string username, string title, string status)
         {
-            movies.Add(new MovieEntry
+            movieData.AddMovie(new MovieEntry
             {
                 Username = username,
                 Title = title,
                 Status = status
             });
-            movieData.Save(movies);
         }
 
         public List<MovieEntry> GetMovies(string username)
         {
-            return movies.Where(m => m.Username == username).ToList();
+            return movieData.GetMoviesByUser(username);
         }
 
         public bool UpdateTitle(string username, int number, string newTitle)
@@ -39,9 +33,7 @@ namespace MovieFilmTrackerBusinessLogic
                 return false;
             }
 
-            entry.Title = newTitle;
-            movieData.Save(movies);
-            return true;
+            return movieData.UpdateTitle(entry.MovieID, newTitle);
         }
 
         public bool UpdateStatus(string username, int number, string newStatus)
@@ -52,14 +44,12 @@ namespace MovieFilmTrackerBusinessLogic
                 return false;
             }
 
-            entry.Status = newStatus;
-            movieData.Save(movies);
-            return true;
+            return movieData.UpdateStatus(entry.MovieID, newStatus);
         }
 
         private MovieEntry? GetEntry(string username, int number)
         {
-            var userMovies = movies.Where(m => m.Username == username).ToList();
+            var userMovies = movieData.GetMoviesByUser(username);
 
             if (number < 1 || number > userMovies.Count)
             {
@@ -67,6 +57,10 @@ namespace MovieFilmTrackerBusinessLogic
             }
 
             return userMovies[number - 1];
+        }
+        public bool DeleteMovie(int movieId)
+        {
+            return movieData.RemoveMovie(movieId);
         }
     }
 }
